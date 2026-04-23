@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <pre>
+        🧩 Step 1: Create Project (GUI)
+Create folder: docker-content
+Inside it create file: index.html
+
+Paste:
+
+<h1>Welcome to Docker CMS</h1>
+<p>Version 1</p>
+🧩 Step 2: Create Dockerfile
+
+Create file: Dockerfile
+
+FROM nginx:alpine
+COPY . /usr/share/nginx/html
+🧩 Step 3: Build Image
+docker build -t docker-content .
+
+🗣 Say:
+
+“This command creates a Docker image from the Dockerfile.”
+
+🧩 Step 4: Check Image
+docker images
+
+🗣 Say:
+
+“This shows the created image.”
+
+🧩 Step 5: Run Container
+docker run -d -p 8080:80 docker-content
+
+🗣 Say:
+
+“This runs the container and maps port 8080 to 80.”
+
+🧩 Step 6: View Output (GUI)
+
+Open browser:
+
+http://localhost:8080
+
+👉 Show webpage
+
+🧩 Step 7: List Containers
+docker ps
+
+🗣 Say:
+
+“This shows running containers.”
+
+🧩 Step 8: Stop Container
+docker stop <container_id>
+🧩 Step 9: Remove Container
+docker rm <container_id>
+🧩 Step 10: Update Content (IMPORTANT)
+
+Edit index.html:
+
+<h1>Welcome to Docker CMS</h1>
+<p>Version 2 (Updated)</p>
+🧩 Step 11: Rebuild Image
+docker build -t docker-content .
+🧩 Step 12: Run Again
+docker run -d -p 8081:80 docker-content
+
+Open:
+
+http://localhost:8081
+
+👉 Show updated content 🎉
+    </pre>
+</body>
+</html>
